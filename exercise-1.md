@@ -1,17 +1,17 @@
 # 練習問題1: pairwise sequence alignment
 
-Pairwise sequence alignmentは、二つの塩基配列またはアミノ酸配列同士を比較し、最適な一致を見つけ、その類似性を調べる手法です。  
-代表的なアルゴリズムとして、グローバルアライメントを求めるNeedleman-Wunsch法と、ローカルアライメントを求めるSmith-Waterman法があります。  
+Pairwise sequence alignmentは、二つの塩基配列またはアミノ酸配列同士を比較し、最適な一致を見つけ、その類似性を調べる手法です。代表的なアルゴリズムとして、グローバルアライメントを求めるNeedleman-Wunsch法と、ローカルアライメントを求めるSmith-Waterman法があります。  
+
 本実習では、ローカルアライメントができるwaterというソフトウェアを使ってみましょう。
 
 ## Tool
-* [water](https://www.ebi.ac.uk/jdispatcher/psa/emboss_water)
+* [Needle](https://www.ebi.ac.uk/jdispatcher/psa/emboss_needle): Global alignment tool
+* [Water](https://www.ebi.ac.uk/jdispatcher/psa/emboss_water): Local alignment tool
 
 ## 1-1. 鎌状赤血球症の原因遺伝子βグロビンにおける変異の検出
-鎌状赤血球症は、βグロビン遺伝子に変異が生じることで鎌状の奇形赤血球が形成され、貧血などの症状が見られる遺伝性疾患です。  
-正常な配列と変異のある配列を比較してみましょう。  
+鎌状赤血球症は、βグロビン遺伝子に変異が生じることで鎌状の奇形赤血球が形成され、貧血などの症状が見られる遺伝性疾患です。`Needle`を用いて、正常な配列と変異のある配列を比較してみましょう。  
 
-正常
+まずは、mRNA配列を比較します。Sequence typeは"DNA"を選択してください。
 ```
 >HBB_mRNA_normal NM_000518.5 Homo sapiens hemoglobin subunit beta (HBB), mRNA
 ACATTTGCTTCTGACACAACTGTGTTCACTAGCAACCTCAAACAGACACCATGGTGCATCTGACTCCTGA
@@ -24,7 +24,7 @@ CCCCACCAGTGCAGGCTGCCTATCAGAAAGTGGTGGCTGGTGTGGCTAATGCCCTGGCCCACAAGTATCA
 CTAAGCTCGCTTTCTTGCTGTCCAATTTCTATTAAAGGTTCCTTTGTTCCCTAAGTCCAACTACTAAACT
 GGGGGATATTATGAAGGGCCTTGAGCATCTGGATTCTGCCTAATAAAAAACATTTATTTTCATTGCAA
 ```
-変異
+
 ```
 >HBB_mRNA_mutated NM_000518.5 Homo sapiens hemoglobin subunit beta (HBB), mRNA
 ACATTTGCTTCTGACACAACTGTGTTCACTAGCAACCTCAAACAGACACCATGGTGCATCTGACTCCTGT
@@ -38,14 +38,14 @@ CTAAGCTCGCTTTCTTGCTGTCCAATTTCTATTAAAGGTTCCTTTGTTCCCTAAGTCCAACTACTAAACT
 GGGGGATATTATGAAGGGCCTTGAGCATCTGGATTCTGCCTAATAAAAAACATTTATTTTCATTGCAA
 ```
 
-正常
+次に、アミノ酸配列を比較します。Sequence typeは"Protein"を選択してください。
 ```
 >HBB_AA_normal NP_000509.1 hemoglobin subunit beta [Homo sapiens]
 MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLG
 AFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVAN
 ALAHKYH
 ```
-変異
+
 ```
 >HBB_AA_mutated NP_000509.1 hemoglobin subunit beta [Homo sapiens]
 MVHLTPVEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLG
@@ -54,12 +54,32 @@ ALAHKYH
 ```
 
 Questions:
-1. どこに変異が起きているでしょうか？
+1. 何番目の塩基に、どのような変異が起きていましたか。  
+2. 何番目のアミノ酸に、どのような変異が起きていましたか。
 
-## 1-2. ミトコンドリアCOI遺伝子の種間比較
-生物間の類似度を評価するためには、共通の遺伝情報を比較することが有効です。  
-特に、ほぼすべての真核生物に存在するミトコンドリアのCOI遺伝子がよく使われます。  
-以下に示すDNA配列を用いて、ヒトとチンパンジー、ヒトとマウスの比較を行ってみましょう。
+## 1-2. インスリンとインスリン様成長因子（IGF）の比較
+Global alignmentとLocal alignmentとの違いを比較してみましょう。Global alignmentは`Needle`、Local alignmentは`Water`を用いてください。
+
+インスリン
+```
+>Insulin NP_000198.1 insulin preproprotein [Homo sapiens]
+MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGG
+GPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN
+```
+
+インスリン様成長因子
+```
+>IGF NP_000609.1 insulin-like growth factor 1 isoform 4 preproprotein [Homo sapiens]
+MGKISSLPTQLFKCCFCDFLKVKMHTMSSSHLFYLALCLLTFTSSATAGPETLCGAELVDALQFVCGDRG
+FYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSARSVRAQRHTDMPKTQKEVHLKN
+ASRGSAGNKNYRM
+```
+
+Questions:
+1. インスリンとインスリン様成長因子の比較において、Global alignmentとLocal alignmentのどちらの手法が適していますか。
+
+## 1-3. ミトコンドリアCOI遺伝子の種間比較
+生物間の類似度を評価するためには、共通の遺伝情報を比較することが有効です。特に、ほぼすべての真核生物に存在するミトコンドリアのCOI遺伝子がよく使われます。`Water`を用いて、ヒトとチンパンジー、ヒトとマウスの比較を行ってみましょう。
 
 ヒト
 ```
