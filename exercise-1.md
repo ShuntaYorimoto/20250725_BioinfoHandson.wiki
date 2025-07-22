@@ -2,7 +2,7 @@
 
 Pairwise sequence alignmentは、二つの塩基配列またはアミノ酸配列同士を比較し、最適な一致を見つけ、その類似性を調べる手法です。代表的なアルゴリズムとして、グローバルアライメントを求めるNeedleman-Wunsch法と、ローカルアライメントを求めるSmith-Waterman法があります。  
 
-本実習では、ローカルアライメントができるwaterというソフトウェアを使ってみましょう。
+本実習では、グローバルアライメントができる`Needle`、ローカルアライメントができる`Water`というソフトウェアを使ってみましょう。
 
 ## Tool
 * [Needle](https://www.ebi.ac.uk/jdispatcher/psa/emboss_needle): Global alignment tool
@@ -58,7 +58,7 @@ Questions:
 2. 何番目のアミノ酸に、どのような変異が起きていましたか。
 
 ## 1-2. インスリンとインスリン様成長因子（IGF）の比較
-Global alignmentとLocal alignmentとの違いを比較してみましょう。Global alignmentは`Needle`、Local alignmentは`Water`を用いてください。
+グローバルアライメントとローカルアライメントとの違いを比較してみましょう。グローバルアライメントは`Needle`、ローカルアライメントは`Water`を用いてください。
 
 インスリン
 ```
@@ -76,7 +76,7 @@ ASRGSAGNKNYRM
 ```
 
 Questions:
-1. インスリンとインスリン様成長因子の比較において、Global alignmentとLocal alignmentのどちらの手法が適していますか。
+1. インスリンとインスリン様成長因子の比較において、グローバルアライメントとローカルアライメントのどちらの手法が適していますか。
 
 ## 1-3. ミトコンドリアCOI遺伝子の種間比較
 生物間の類似度を評価するためには、共通の遺伝情報を比較することが有効です。特に、ほぼすべての真核生物に存在するミトコンドリアのCOI遺伝子がよく使われます。`Water`を用いて、ヒトとチンパンジー、ヒトとマウスの比較を行ってみましょう。
