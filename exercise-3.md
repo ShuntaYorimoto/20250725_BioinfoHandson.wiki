@@ -1,13 +1,12 @@
 # 練習問題3: Multiple sequence alignment
 
-Multiple sequence alignment（多重配列アライメント）は、3つ以上の塩基配列またはアミノ酸配列を同時に比較し、配列間の類似性や保存された領域を特定する手法です。  
-配列の構造や進化的関係を推定することができます。代表的なツールには、Clustal Omega、MUSCLE、MAFFTなどがありますが、本実習ではMUSCLEを使用します。
+Multiple sequence alignment（多重配列アライメント）は、3つ以上の塩基配列またはアミノ酸配列を同時に比較し、配列間の類似性や保存された領域を特定する手法です。配列の構造や進化的関係を推定することができます。代表的なツールには、Clustal Omega、MUSCLE、MAFFTなどがありますが、本実習ではMAFFTを使用します。
 
 ## Tool
-* [Muscle](https://www.ebi.ac.uk/jdispatcher/msa/muscle)
+* [MAFFT](https://www.ebi.ac.uk/jdispatcher/msa/mafft?stype=protein)
 
 ## 3-1. 遺伝情報を用いた系統関係の推定
-塩基配列やアミノ酸配列を比較することで、生物や遺伝子の進化系統を推定できます。ミトコンドリアのCOI遺伝子のアミノ酸配列を用いて、霊長類（ヒト、サル、ゴリラ、チンパンジー、オランウータン）の系統関係を調べてみましょう。MUSCLEのResult画面にある"Phylogenetic Tree"を押すと、系統樹を見ることができます。
+現生人類は、かつて地球上に存在した複数のヒト属の中で唯一現存する種です。2010年、スヴァンテ・ペーボ博士らによりネアンデルタール人とデニソワ人のゲノムが解読され（[Green et al., Science, 2010](https://doi.org/10.1126/science.1188021); [Reich et al., Nature, 2010](https://doi.org/10.1038/nature09710)）、現生人類との詳細な比較が可能になりました。この業績により、ペーボ博士は2022年にノーベル生理学・医学賞を受賞しています。ミトコンドリアのCOI遺伝子配列を用いて、現生人類とネアンデルタール人、デニソワ人、および類人猿との系統関係を調べてみましょう。MAFFTのResult画面にある"Phylogenetic Tree"を押すと、系統樹を見ることができます。
 
 本演習では計算時間の関係でアミノ酸配列を使用します。DNA配列では同義置換なども検出でき、より精密な系統解析が可能です。時間がありましたら試してみてください。  
 
@@ -218,27 +217,5 @@ GA
 ```
 
 Questions:
-1. 系統樹の結果から、ヒトと最も近縁な生物はどれですか。
-2. 系統樹の結果から、ヒトと最も遠縁な生物はどれですか。
-
-## 3-1. アブラムシのBCR遺伝子
-一見似ていない遺伝子でも、配列を比較することで共通して保存されている領域が見つかることがあります。  
-アブラムシのとある器官で高発現している遺伝子群を一度に比較してみましょう。
-
-```
->Apis_BCR1 ACYPI32128-PA Glean peptide GLEAN_12128
-MKLLHGFLIIMLTMHLSIQYAYGGPFLTKYLCDRVCHKLCGDEFVCSCIQYKSLKGLWFP
-HCPTGKASVVLHNFLTSP
->Apis_BCR2 ACYPI38738-PA Glean peptide GLEAN_18738
-MKLLYGFLIIMLTIHLSVQYFESPFETKYNCDTHCNKLCGKIDHCSCIQYHSMEGLWFPHCRTGSAAQML
-HDFLSNP
->Apis_BCR4 AK343177
-MRLLYGFLIIMLTIYLSVQDFDPTEFKGPFPTIEICSKYCAVVCNYTSPRCYCVEAAKERDQWFPYCYD
->Apis_BCR5 AK339855
-MRLLYGFLIIMLTIHLSVQDIDPNTLRGPYPTKEICSKYCEYNVVCGASLPCICVQDARQLDHWFACCYD
-GGPEMLM
-```
-
-Questions:
-1. よく保存されている領域はどこでしょうか。
-2. BCRの名前の由来は、"Bacteriocyte-specific Cystein-Rich protein"です。何個のシステイン残基が保存されていますか。
+1. この系統樹の結果から、ヒトと最も近縁な生物はどれですか。
+2. この系統樹の結果から、ヒトと最も遠縁な生物はどれですか。
